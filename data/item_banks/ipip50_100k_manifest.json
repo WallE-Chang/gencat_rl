@@ -1,0 +1,32 @@
+{
+  "dataset": "IPIP-FFM-data-8Nov2018",
+  "sha256": "d19ca933d974c371a48896c7dce61c005780953c21fe88bb9a95382d8ef22904",
+  "seed": 2026,
+  "total": 1015341,
+  "invalid_or_missing": 140907,
+  "ipc_not_one": 271112,
+  "answer_vector_duplicates": 854,
+  "retained": 602468,
+  "retained_ratio": 0.5933651847014944,
+  "splits": {
+    "train": 100000,
+    "val": 60246,
+    "test": 60248
+  },
+  "source": "https://openpsychometrics.org/_rawdata/IPIP-FFM-data-8Nov2018.zip",
+  "scoring_key": "https://ipip.ori.org/newBigFive5broadKey.htm",
+  "score_range": [
+    0,
+    40
+  ],
+  "score_definition": "Sum of ten keyed 0..4 items; conventional 10..50 sum minus 10. EST higher = Emotional Stability.",
+  "identity_limit": "IPC=1 only as recommended by codebook; identical answer vectors deduplicated before splitting. Changed answers from repeat participants cannot be detected.",
+  "training_subset": {
+    "n": 100000,
+    "selection": "First 50000 IDs per original persisted partition; strict superset of frozen 30k; independent of labels, answers, rewards, validity and errors",
+    "ids_sha256": "98bce671bc27d57515600c64d4c7905f776ae77b8ae97d5bdc4a4348b4a406ff",
+    "parent_data": "data/processed/ipip50",
+    "contains_30k": true
+  },
+  "view_respondents": 220494
+}

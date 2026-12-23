@@ -1,0 +1,652 @@
+[
+  {
+    "item_id": "Q001",
+    "question_text": "I am the life of the party.",
+    "dimension": "EXT",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q002",
+    "question_text": "I don't talk a lot.",
+    "dimension": "EXT",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q003",
+    "question_text": "I feel comfortable around people.",
+    "dimension": "EXT",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q004",
+    "question_text": "I keep in the background.",
+    "dimension": "EXT",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q005",
+    "question_text": "I start conversations.",
+    "dimension": "EXT",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q006",
+    "question_text": "I have little to say.",
+    "dimension": "EXT",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q007",
+    "question_text": "I talk to a lot of different people at parties.",
+    "dimension": "EXT",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q008",
+    "question_text": "I don't like to draw attention to myself.",
+    "dimension": "EXT",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q009",
+    "question_text": "I don't mind being the center of attention.",
+    "dimension": "EXT",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q010",
+    "question_text": "I am quiet around strangers.",
+    "dimension": "EXT",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q011",
+    "question_text": "I get stressed out easily.",
+    "dimension": "EST",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q012",
+    "question_text": "I am relaxed most of the time.",
+    "dimension": "EST",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q013",
+    "question_text": "I worry about things.",
+    "dimension": "EST",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q014",
+    "question_text": "I seldom feel blue.",
+    "dimension": "EST",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q015",
+    "question_text": "I am easily disturbed.",
+    "dimension": "EST",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q016",
+    "question_text": "I get upset easily.",
+    "dimension": "EST",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q017",
+    "question_text": "I change my mood a lot.",
+    "dimension": "EST",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q018",
+    "question_text": "I have frequent mood swings.",
+    "dimension": "EST",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q019",
+    "question_text": "I get irritated easily.",
+    "dimension": "EST",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q020",
+    "question_text": "I often feel blue.",
+    "dimension": "EST",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q021",
+    "question_text": "I feel little concern for others.",
+    "dimension": "AGR",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q022",
+    "question_text": "I am interested in people.",
+    "dimension": "AGR",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q023",
+    "question_text": "I insult people.",
+    "dimension": "AGR",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q024",
+    "question_text": "I sympathize with others' feelings.",
+    "dimension": "AGR",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q025",
+    "question_text": "I am not interested in other people's problems.",
+    "dimension": "AGR",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q026",
+    "question_text": "I have a soft heart.",
+    "dimension": "AGR",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q027",
+    "question_text": "I am not really interested in others.",
+    "dimension": "AGR",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q028",
+    "question_text": "I take time out for others.",
+    "dimension": "AGR",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q029",
+    "question_text": "I feel others' emotions.",
+    "dimension": "AGR",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q030",
+    "question_text": "I make people feel at ease.",
+    "dimension": "AGR",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q031",
+    "question_text": "I am always prepared.",
+    "dimension": "CSN",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q032",
+    "question_text": "I leave my belongings around.",
+    "dimension": "CSN",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q033",
+    "question_text": "I pay attention to details.",
+    "dimension": "CSN",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q034",
+    "question_text": "I make a mess of things.",
+    "dimension": "CSN",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q035",
+    "question_text": "I get chores done right away.",
+    "dimension": "CSN",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q036",
+    "question_text": "I often forget to put things back in their proper place.",
+    "dimension": "CSN",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q037",
+    "question_text": "I like order.",
+    "dimension": "CSN",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q038",
+    "question_text": "I shirk my duties.",
+    "dimension": "CSN",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q039",
+    "question_text": "I follow a schedule.",
+    "dimension": "CSN",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q040",
+    "question_text": "I am exacting in my work.",
+    "dimension": "CSN",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q041",
+    "question_text": "I have a rich vocabulary.",
+    "dimension": "OPN",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q042",
+    "question_text": "I have difficulty understanding abstract ideas.",
+    "dimension": "OPN",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q043",
+    "question_text": "I have a vivid imagination.",
+    "dimension": "OPN",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q044",
+    "question_text": "I am not interested in abstract ideas.",
+    "dimension": "OPN",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q045",
+    "question_text": "I have excellent ideas.",
+    "dimension": "OPN",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q046",
+    "question_text": "I do not have a good imagination.",
+    "dimension": "OPN",
+    "reverse": true,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q047",
+    "question_text": "I am quick to understand things.",
+    "dimension": "OPN",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q048",
+    "question_text": "I use difficult words.",
+    "dimension": "OPN",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q049",
+    "question_text": "I spend time reflecting on things.",
+    "dimension": "OPN",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "item_id": "Q050",
+    "question_text": "I am full of ideas.",
+    "dimension": "OPN",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  }
+]

@@ -1,0 +1,147 @@
+{
+  "dimensions": [
+    "EXT",
+    "EST",
+    "AGR",
+    "CSN",
+    "OPN"
+  ],
+  "training_records": 99968,
+  "training_sha256": "e4309ef907b1ae8e214f38812b857e4d04c05ee73aa348f7438b5f3700205cc9",
+  "test_ids_sha256": "b5fcfd554c94493e458f2eaf61b035c281cfc565ec549ac993d6a3555b4ba2eb",
+  "pairwise": [
+    {
+      "dimensions": [
+        0,
+        1
+      ],
+      "n": 83687,
+      "rho": 0.2599735607224549,
+      "gain_over_independent": 0.012070328804144381
+    },
+    {
+      "dimensions": [
+        0,
+        2
+      ],
+      "n": 83535,
+      "rho": 0.3616037947448847,
+      "gain_over_independent": 0.021539996308728604
+    },
+    {
+      "dimensions": [
+        0,
+        3
+      ],
+      "n": 83715,
+      "rho": 0.08091543804578666,
+      "gain_over_independent": 0.0010439813615654714
+    },
+    {
+      "dimensions": [
+        0,
+        4
+      ],
+      "n": 83629,
+      "rho": 0.20623420147814636,
+      "gain_over_independent": 0.006315436976617628
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "n": 83740,
+      "rho": 0.04498002040124012,
+      "gain_over_independent": 0.0003026598895115029
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "n": 83909,
+      "rho": 0.2698064123478411,
+      "gain_over_independent": 0.010940492341084074
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "n": 83831,
+      "rho": 0.09072216504604688,
+      "gain_over_independent": 0.0011200964624380472
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "n": 83794,
+      "rho": 0.16843531761391073,
+      "gain_over_independent": 0.0037916916856421956
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "n": 83679,
+      "rho": 0.11820326400181957,
+      "gain_over_independent": 0.001728971050210637
+    },
+    {
+      "dimensions": [
+        3,
+        4
+      ],
+      "n": 83903,
+      "rho": 0.07838075702978162,
+      "gain_over_independent": 0.0007495490550601946
+    }
+  ],
+  "shrinkage": 0.0,
+  "latent_correlation": [
+    [
+      1.0,
+      0.2599735607224549,
+      0.3616037947448847,
+      0.08091543804578666,
+      0.20623420147814636
+    ],
+    [
+      0.2599735607224549,
+      1.0,
+      0.04498002040124012,
+      0.2698064123478411,
+      0.09072216504604688
+    ],
+    [
+      0.3616037947448847,
+      0.04498002040124012,
+      1.0,
+      0.16843531761391073,
+      0.11820326400181957
+    ],
+    [
+      0.08091543804578666,
+      0.2698064123478411,
+      0.16843531761391073,
+      1.0,
+      0.07838075702978162
+    ],
+    [
+      0.20623420147814636,
+      0.09072216504604688,
+      0.11820326400181957,
+      0.07838075702978162,
+      1.0
+    ]
+  ],
+  "integration_points": 16384,
+  "integration_seed": 2026,
+  "integration_rule": "shifted Halton; Gaussian prior",
+  "selection": "maximize expected reduction in mean squared raw total score error",
+  "thresholds_source": "outputs/aligned_random10_20261117/ipip50_100k/irt_model.npz"
+}

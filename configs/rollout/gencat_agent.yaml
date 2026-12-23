@@ -1,0 +1,4 @@
+- name: gencat_agent
+  _target_: gencat.verl_agent_loop.GenCATLoop
+- name: gencat_val_agent
+  _target_: gencat.verl_agent_loop.GenCATValLoop

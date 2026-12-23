@@ -1,0 +1,232 @@
+% Behavior Research Methods --- Electronic Supplementary Material (Online Resource 1)
+% Double-Blind Anonymized Supplementary Appendices A-D
+\RequirePackage{fix-cm}
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[11pt,a4paper]{article}
+
+% Double-Blind Anonymized Supplementary Appendices A-D (zero author strings in source)
+
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{ifxetex,ifluatex}
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \newcommand{\btheta}{\boldsymbol{\theta}}
+  \newcommand{\bSigma}{\boldsymbol{\Sigma}}
+\else
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+  \newcommand{\btheta}{\symbfit{\theta}}
+  \newcommand{\bSigma}{\symbf{\Sigma}}
+\fi
+
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{\usepackage[]{microtype}}{}
+\IfFileExists{parskip.sty}{\usepackage{parskip}}{\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}}
+\usepackage{xcolor}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\usepackage{hyperref}
+% Electronic Supplementary Material (Appendices A-D)
+\hypersetup{
+  pdftitle={Online Resource 1 - Electronic Supplementary Material},
+  pdfauthor={Rubing Bai, Wanli Chang},
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue
+}
+\urlstyle{same}
+\usepackage[a4paper,margin=2.3cm,headheight=15pt]{geometry}
+\usepackage{booktabs,needspace,tabularx}
+
+\makeatletter
+\def\ps@esmhead{%
+  \let\@mkboth\@gobbletwo
+  \def\@oddhead{\small\color{gray}\textit{Electronic Supplementary Material (Online Resource 1)}\hfill\thepage}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{esmhead}
+\linespread{1.2}
+
+\begin{document}
+\thispagestyle{esmhead}
+
+\begin{center}
+{\large\bfseries Electronic Supplementary Material (Online Resource 1)}\\[6pt]
+{\Large\bfseries Large Language Model-Driven Multidimensional Adaptive Item Selection and Original-Scale Score Estimation via Trajectory-Level Reinforcement Learning}\\[6pt]
+{\normalsize\emph{Behavior Research Methods}}\\[4pt]
+{\normalsize Rubing Bai\textsuperscript{1} \quad and \quad Wanli Chang\textsuperscript{2}}\\[3pt]
+{\small \textsuperscript{1}Faculty of Education, Guangxi Normal University \quad \textsuperscript{2}Department of Computer Science, Hong Kong Baptist University}
+\end{center}
+
+\medskip\hrule\bigskip
+
+% =========================================================================
+% Appendix A
+% =========================================================================
+\section*{Appendix A: Model Architecture and Training Hyperparameters}
+
+Both language models operated strictly on text-only autoregressive backbones: the 9B student backbone (Qwen3.5-9B) and 27B zero-shot teacher backbone (Qwen3.8-27B) consist of 32 and 64 Transformer layers with hidden dimensions of 4,096 and 5,120, respectively. All full-parameter supervised fine-tuning (SFT) and Group Relative Policy Optimization (GRPO) experiments were executed in \texttt{verl} 0.8.0. Training trajectories for SFT-R always comprised 10 distinct uniformly sampled items per respondent, whereas teacher-generated trajectories for SFT-T permitted optional early stopping within the 10-item budget and thus had variable turn lengths.
+
+\Needspace{4.5cm}
+\noindent\textbf{Table S1}\quad\emph{Hyperparameter configurations for SFT-R and SFT-T supervised fine-tuning}
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+Hyperparameter & DASS-42 & IPIP-50 \\
+\midrule
+Framework and update mode & \multicolumn{2}{c}{\texttt{verl} 0.8.0, full-parameter SFT} \\
+Epochs / Global batch size & \multicolumn{2}{c}{1 / 128} \\
+Peak learning rate and schedule & \multicolumn{2}{c}{$2\times 10^{-5}$, cosine decay, 3\% warmup} \\
+Total raw training trajectories & 31,501 & 100,000 \\
+Effective trajectories (tail batch dropped) & 31,488 & 99,968 \\
+Total gradient update steps & 246 & 781 \\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\Needspace{5.8cm}
+\noindent\textbf{Table S2}\quad\emph{Hyperparameter configurations for trajectory-level GRPO training}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{7.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Hyperparameter & Configuration (per scale) \\
+\midrule
+Policy initialization checkpoint & Converged SFT-T model for corresponding scale \\
+Framework and update mode & \texttt{verl} 0.8.0, full-parameter GRPO \\
+Respondents/step / Rollouts/respondent ($G$) / Total & 32 / 16 / 512 \\
+Maximum item budget / Rollout temperature & 10 / 0.7 \\
+GPUs / Micro-batch per GPU / Grad. accumulation & 8 / 4 / 16 \\
+Learning rate / Linear warmup ratio & $1\times 10^{-6}$ / 5\% \\
+Clipped probability-ratio ($\epsilon$) / KL penalty ($\beta$) & 0.2 / 0.001 \\
+Total RL update steps / Cumulative rollouts & 100 / 51,200 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% =========================================================================
+% Appendix B
+% =========================================================================
+\section*{Appendix B: Interaction Action Space, SFT Objective, and GRPO Reward Formulation}
+
+\subsection*{B.1 Offline-Replay State Representation and JSON Action Space}
+
+Let $h_{it} = ((q_{i1}, x_{i1}), \dots, (q_{it}, x_{it}))$ denote respondent $i$'s observed interaction history after turn $t$, where $q_{ij}$ is the item identifier requested at turn $j$ and $x_{ij}$ is the corresponding empirical rating retrieved from respondent $i$'s archival record. Under the primary 10-item evaluation budget ($B = 10$), the terminal scoring map produces the normalized multidimensional score vector $\widehat{\mathbf y}_i = f(h_{i,10})$.
+
+At every assistant turn, the model must output exactly one compact JSON object without surrounding commentary. Representative item-selection and scale-specific termination actions are:
+\begin{verbatim}
+{"action":"ASK","item_id":"Q012"}
+{"action":"STOP","scores":{"D":0.5,"A":0.5,"S":0.5}}
+{"action":"STOP","scores":{"EXT":0.5,"EST":0.5,"AGR":0.5,"CSN":0.5,"OPN":0.5}}
+\end{verbatim}
+The environment parser enforces strict syntactic and state legality: \texttt{ASK} accepts only valid item IDs from the active bank that have not yet been administered in the current episode; once 10 items have been answered (\texttt{must\_stop=true}), the model must emit \texttt{STOP} with a \texttt{scores} dictionary containing every subscale key of the target instrument, where each value is a finite real number in $[0,1]$. Duplicate JSON keys, extraneous fields, or free-form text are flagged as invalid actions.
+
+\subsection*{B.2 Supervised Fine-Tuning Objective}
+
+Denote the training trajectory corpus by $\mathcal T_{\mathrm{train}}$ and the index set of supervised assistant output tokens within trajectory $\tau$ (excluding system instructions and environment feedback messages) by $\mathcal A(\tau)$. Both SFT-R and SFT-T minimize token-level negative log-likelihood:
+\[
+\mathcal L_{\mathrm{SFT}}(\theta) = -\sum_{\tau \in \mathcal T_{\mathrm{train}}} \sum_{k \in \mathcal A(\tau)} \log p_\theta(z_k \mid z_{<k}),
+\]
+where $z_k$ is the $k$-th token and $z_{<k}$ denotes all preceding conversation tokens. This single autoregressive objective jointly supervises JSON formatting, sequential item selection (in SFT-T), and terminal multidimensional score estimation.
+
+\subsection*{B.3 GRPO Terminal Composite Reward and Group-Relative Updates}
+
+During each GRPO step, $G = 16$ independent rollouts are generated from an empty history for each sampled training respondent, reading feedback from that respondent's archival record. Ground-truth full-subscale sum scores remain hidden until episode termination, when they determine the scalar trajectory reward.
+
+Define the subscale-standardized estimation error on dimension $d$ as $e_d = (\widehat y_d - y_d) / \max(s_d, 10^{-8})$, where $s_d$ is the empirical standard deviation of full ground-truth subscale $d$ across the training split, and let $h(e)$ be the piecewise Huber loss $h(e) = e^2 / 2$ for $|e| \le 1$ and $h(e) = |e| - 1/2$ for $|e| > 1$. Trajectories terminating with a valid \texttt{STOP} action receive reward:
+\[
+R = 1 - \min\!\left(4,\, \frac{1}{D}\sum_{d=1}^{D} h(e_d)\right) - 0.1 n_{\mathrm{invalid}} - 0.05 \max\!\left(0,\, \frac{J - 0.5}{0.5}\right),
+\]
+where $n_{\mathrm{invalid}}$ counts invalid actions encountered during the rollout (one environment retry prompt is permitted per turn; episodes failing twice terminate abnormally with fixed reward $-5$). The term $J$ measures cross-respondent administered item-set overlap, computed as a weighted average ($0.8$ current-batch pairwise mean plus $0.2$ rolling-buffer mean over up to 512 recent respondents) of Jaccard similarity $|S_a \cap S_b| / |S_a \cup S_b|$. Penalizing $J > 0.5$ discourages collapse onto a static item list, while imposing zero hard quotas on per-subscale item counts and zero per-turn length penalties.
+
+Within each respondent's 16-rollout group $\{R_1, \dots, R_{16}\}$, rewards are standardized as $\widehat A_g = (R_g - \bar R) / (\mathrm{sd}(R) + \varepsilon)$ and broadcast to active assistant output tokens (environment feedback tokens are masked out; on forced budget-cap termination turns, gradients apply selectively to score value and closing tokens), optimizing a clipped importance-sampling objective regularized by token-level KL divergence toward the SFT-T reference policy.
+
+\bigskip\Needspace{7cm}
+% =========================================================================
+% Appendix C
+% =========================================================================
+\section*{Appendix C: Implementation Details of Statistical and Psychometric Baselines}
+
+\textbf{Ridge regression.} Each item $m$ in the bank is encoded by two features: its $[0,1]$-scaled observed rating (set to 0 if unadministered) and a binary administration indicator $\mathbb I(\text{item } m \text{ administered})$. Separate linear ridge regressions ($\lambda = 1.0$, unpenalized intercept) predict each $[0,1]$-normalized full-subscale score, clipping predictions to $[0,1]$ prior to linear rescaling onto the original score range.
+
+\textbf{Unidimensional PCM.} Separate Masters (1982) partial credit models with unit discrimination are calibrated independently per subscale via marginal maximum likelihood under a standard normal prior $\theta_d \sim \mathcal N(0, 1)$ discretized over 61 equidistant quadrature nodes on $[-5, 5]$, accumulating likelihoods and expected counts strictly over the 10 observed items per training trajectory. Subscale scores sum observed transformed ratings on administered items with posterior expected scores on unadministered items (reverting to the prior expectation if zero items were administered on subscale $d$). Under end-to-end adaptive administration, each turn greedily selects the unadministered item across the entire bank that maximizes posterior-weighted expected Fisher information.
+
+\textbf{Multidimensional PCM.} We implement a between-item simple-structure multidimensional PCM in which each item loads solely on its designated subscale and reuses the unidimensional PCM step thresholds for marginal parameter consistency. The $D$-dimensional latent vector follows a zero-mean unit-variance multivariate normal prior $\btheta \sim \mathcal N(\mathbf 0, \bSigma)$. Holding item thresholds fixed, each off-diagonal correlation $\rho_{dd'}$ in $\bSigma$ is estimated by maximizing bivariate marginal log-likelihood over a $61 \times 61$ quadrature grid across training trajectories containing at least one observation on both dimensions $d$ and $d'$; the resulting correlation matrices are strictly positive definite on both scales. Online posterior inference employs quasi-Monte Carlo integration: $M = 16,384$ $D$-dimensional shifted Halton points (seed 2026) are mapped onto $\mathcal N(\mathbf 0, \bSigma)$ and reweighted by observed item likelihoods under history $h$ to yield posterior sum-score expectations $\mathrm E[\mathbf T \mid h]$ (summing observed item scores with joint posterior expected scores on unasked items).
+
+End-to-end multidimensional PCM item selection aligns directly with original-scale multidimensional sum-score recovery via van der Linden's (1998) Bayesian posterior variance criterion. Denoting the vector of full-subscale sum scores by $\mathbf T = (T_1, \dots, T_D)^\top$, for every unadministered candidate item $q$ with response categories $c$, we evaluate:
+\[
+G(q \mid h) = \sum_c \Pr(X_q = c \mid h)\, \bigl\| \mathrm E[\mathbf T \mid h, X_q = c] - \mathrm E[\mathbf T \mid h] \bigr\|_2^2.
+\]
+By the law of total variance, $\mathrm{Var}(\mathbf T \mid h) = \mathrm E_{X_q}[\mathrm{Var}(\mathbf T \mid h, X_q)] + \mathrm{Var}_{X_q}(\mathrm E[\mathbf T \mid h, X_q])$, so maximizing $G(q \mid h)$ is mathematically identical to maximizing the expected reduction in total posterior variance $\sum_{d=1}^{D} \mathrm{Var}(T_d \mid h)$ across all subscales. At each turn, the item maximizing $G(q \mid h)$ is administered, and $\mathrm E[\mathbf T \mid h_{10}]$ is output after 10 items.
+
+\textbf{Heuristic imputations and zero-shot LLMs.} \emph{Answered-mean extrapolation} multiplies a respondent's observed transformed item mean on subscale $d$ by total subscale item count (falling back to the sum of per-item training means on subscale $d$ when zero items are observed). \emph{Training-mean imputation} sums observed item scores with per-item empirical training means for unadministered items. Untuned Base 9B and Base 27B models execute deterministic greedy decoding under the exact same JSON system prompts, item banks, and held-out test respondents.
+
+\bigskip\Needspace{7cm}
+% =========================================================================
+% Appendix D
+% =========================================================================
+\section*{Appendix D: Verbatim System Prompts for Teacher Demonstration and LLM Administration}
+
+System messages wrap the instructions below, the complete JSON item bank metadata (item ID, text, subscale dimension, reverse-scoring boolean, and valid rating options), and the 10-item budget into a single initial context message. Sessions start upon receiving user token \texttt{START}; after each valid \texttt{ASK}, the environment returns a compact JSON payload containing the requested item ID, the respondent's actual rating, asked/remaining item counters, and the boolean \texttt{must\_stop}.
+
+\subsection*{D.1 DASS-42 System Prompt}
+
+\begin{quote}\small\raggedright\setlength{\baselineskip}{12pt}
+You perform research-only DASS-42 full-score prediction, not diagnosis.
+Responses use 1=not at all, 2=some, 3=considerable, 4=very much during the past week.
+Return exactly one JSON object:
+\texttt{\{"action":"ASK","item\_id":"Q012"\}} or
+\texttt{\{"action":"STOP","scores":\{"D":0.5,"A":0.5,"S":0.5\}\}}.
+Scores are full 14-item dimension sums (subtract 1 per response), divided by 42, in [0,1].
+Ask only unasked legal IDs. You may STOP early.
+When \texttt{must\_stop=true} you MUST STOP with all scores.
+Infer unasked responses only from observed history; no extra text.
+The entire item bank is provided once in this system message.
+Subsequent user messages are environment feedback containing only selected real answers.
+After ASK, wait for feedback. Maintain the asked history from the conversation.
+Your objective is accurate prediction of the full D/A/S scores using as few questions as needed, within the maximum budget.
+At every ASK, choose the unasked item you expect to reduce uncertainty about those scores the most, using the meanings and dimensions of the items and the real answers already observed in this conversation.
+Consider which score dimension or symptom pattern remains uncertain and which answer would be useful to resolve it.
+Do not mechanically ask the first N listed items or follow ascending item IDs.
+An item ID and its position in the list are identifiers, not evidence of informativeness.
+Do not merely permute a fixed list: reassess the next question after each real answer.
+An adjacent-numbered item remains allowed when useful; all unasked items remain legal.
+Do not output this assessment or explanations; return only the required ASK or STOP JSON.
+\end{quote}
+
+\subsection*{D.2 IPIP-50 System Prompt}
+
+\begin{quote}\small\raggedright\setlength{\baselineskip}{12pt}
+Predict the full IPIP Big Five 50 scores from selected real answers.
+Responses: 1=Disagree, 3=Neutral, 5=Agree.
+Dimensions EXT=Extraversion, EST=Emotional Stability (higher means less neuroticism), AGR=Agreeableness, CSN=Conscientiousness, OPN=Intellect/Imagination.
+Each dimension has ten items.
+For ordinary items use response-1; for items marked reverse use 5-response.
+Sum each dimension (0..40), divide by 40, and output all five scores in [0,1].
+Return only JSON: \texttt{\{"action":"ASK","item\_id":"Q012"\}} or
+\texttt{\{"action": "STOP", "scores": \{"EXT": 0.5, "EST": 0.5, "AGR": 0.5, "CSN": 0.5, "OPN": 0.5\}\}}.
+Ask only unasked legal IDs; you may STOP early; \texttt{must\_stop=true} requires STOP.
+Infer unasked responses only from observed history; no extra text.
+The entire item bank is provided once in this system message.
+Subsequent user messages are environment feedback containing only selected real answers.
+After ASK, wait for feedback. Maintain the asked history from the conversation.
+Your objective is accurate prediction of the full Big Five scores using as few questions as needed, within the maximum budget.
+At every ASK, choose the unasked item you expect to reduce uncertainty about those scores the most, using the meanings and dimensions of the items and the real answers already observed in this conversation.
+Consider which score dimension or trait pattern remains uncertain and which answer would be useful to resolve it.
+Do not mechanically ask the first N listed items or follow ascending item IDs.
+An item ID and its position in the list are identifiers, not evidence of informativeness.
+Do not merely permute a fixed list: reassess the next question after each real answer.
+An adjacent-numbered item remains allowed when useful; all unasked items remain legal.
+Do not output this assessment or explanations; return only the required ASK or STOP JSON.
+\end{quote}
+
+\end{document}

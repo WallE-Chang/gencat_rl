@@ -1,0 +1,17 @@
+{
+  "dataset": "DASS_data_21.02.19",
+  "sha256": "38d1707cf1f9effec45c41f61c4fdc0ab245021da635a57a7f0e69edd965f3f5",
+  "seed": 2026,
+  "total": 39775,
+  "invalid_or_missing": 0,
+  "exact_duplicates": 0,
+  "answer_vector_duplicates": 398,
+  "retained": 39377,
+  "retained_ratio": 0.9899937146448774,
+  "splits": {
+    "train": 31501,
+    "val": 3937,
+    "test": 3939
+  },
+  "identity_limit": "No stable participant identifier; identical answer vectors excluded conservatively. Repeat participants with changed answers cannot be detected."
+}

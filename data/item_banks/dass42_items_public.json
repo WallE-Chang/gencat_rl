@@ -1,0 +1,506 @@
+[
+  {
+    "item_id": "Q001",
+    "question_text": "I found myself getting upset by quite trivial things.",
+    "dimension": "S",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q002",
+    "question_text": "I was aware of dryness of my mouth.",
+    "dimension": "A",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q003",
+    "question_text": "I couldn't seem to experience any positive feeling at all.",
+    "dimension": "D",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q004",
+    "question_text": "I experienced breathing difficulty (eg, excessively rapid breathing, breathlessness in the absence of physical exertion).",
+    "dimension": "A",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q005",
+    "question_text": "I just couldn't seem to get going.",
+    "dimension": "D",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q006",
+    "question_text": "I tended to over-react to situations.",
+    "dimension": "S",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q007",
+    "question_text": "I had a feeling of shakiness (eg, legs going to give way).",
+    "dimension": "A",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q008",
+    "question_text": "I found it difficult to relax.",
+    "dimension": "S",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q009",
+    "question_text": "I found myself in situations that made me so anxious I was most relieved when they ended.",
+    "dimension": "A",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q010",
+    "question_text": "I felt that I had nothing to look forward to.",
+    "dimension": "D",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q011",
+    "question_text": "I found myself getting upset rather easily.",
+    "dimension": "S",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q012",
+    "question_text": "I felt that I was using a lot of nervous energy.",
+    "dimension": "S",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q013",
+    "question_text": "I felt sad and depressed.",
+    "dimension": "D",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q014",
+    "question_text": "I found myself getting impatient when I was delayed in any way (eg, elevators, traffic lights, being kept waiting).",
+    "dimension": "S",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q015",
+    "question_text": "I had a feeling of faintness.",
+    "dimension": "A",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q016",
+    "question_text": "I felt that I had lost interest in just about everything.",
+    "dimension": "D",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q017",
+    "question_text": "I felt I wasn't worth much as a person.",
+    "dimension": "D",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q018",
+    "question_text": "I felt that I was rather touchy.",
+    "dimension": "S",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q019",
+    "question_text": "I perspired noticeably (eg, hands sweaty) in the absence of high temperatures or physical exertion.",
+    "dimension": "A",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q020",
+    "question_text": "I felt scared without any good reason.",
+    "dimension": "A",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q021",
+    "question_text": "I felt that life wasn't worthwhile.",
+    "dimension": "D",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q022",
+    "question_text": "I found it hard to wind down.",
+    "dimension": "S",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q023",
+    "question_text": "I had difficulty in swallowing.",
+    "dimension": "A",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q024",
+    "question_text": "I couldn't seem to get any enjoyment out of the things I did.",
+    "dimension": "D",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q025",
+    "question_text": "I was aware of the action of my heart in the absence of physical exertion (eg, sense of heart rate increase, heart missing a beat).",
+    "dimension": "A",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q026",
+    "question_text": "I felt down-hearted and blue.",
+    "dimension": "D",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q027",
+    "question_text": "I found that I was very irritable.",
+    "dimension": "S",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q028",
+    "question_text": "I felt I was close to panic.",
+    "dimension": "A",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q029",
+    "question_text": "I found it hard to calm down after something upset me.",
+    "dimension": "S",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q030",
+    "question_text": "I feared that I would be \"thrown\" by some trivial but unfamiliar task.",
+    "dimension": "A",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q031",
+    "question_text": "I was unable to become enthusiastic about anything.",
+    "dimension": "D",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q032",
+    "question_text": "I found it difficult to tolerate interruptions to what I was doing.",
+    "dimension": "S",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q033",
+    "question_text": "I was in a state of nervous tension.",
+    "dimension": "S",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q034",
+    "question_text": "I felt I was pretty worthless.",
+    "dimension": "D",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q035",
+    "question_text": "I was intolerant of anything that kept me from getting on with what I was doing.",
+    "dimension": "S",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q036",
+    "question_text": "I felt terrified.",
+    "dimension": "A",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q037",
+    "question_text": "I could see nothing in the future to be hopeful about.",
+    "dimension": "D",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q038",
+    "question_text": "I felt that life was meaningless.",
+    "dimension": "D",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q039",
+    "question_text": "I found myself getting agitated.",
+    "dimension": "S",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q040",
+    "question_text": "I was worried about situations in which I might panic and make a fool of myself.",
+    "dimension": "A",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q041",
+    "question_text": "I experienced trembling (eg, in the hands).",
+    "dimension": "A",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "item_id": "Q042",
+    "question_text": "I found it difficult to work up the initiative to do things.",
+    "dimension": "D",
+    "reverse": false,
+    "valid_responses": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+]

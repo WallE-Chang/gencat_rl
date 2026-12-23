@@ -1,0 +1,60 @@
+framework: verl
+module: gencat.verl_full_sft
+training_mode: full_parameter
+num_gpus: 8
+dataset_manifest: outputs/m2/full_train_qwen27_info_v2/verl/manifest.json
+overrides:
+  model.path: /home/wangkun/huggingface_hub/Qwen3.5-9B
+  model.lora_rank: 0
+  model.lora.rank: 0
+  model.lora_adapter_path: null
+  model.lora.adapter_path: null
+  model.use_remove_padding: false
+  model.enable_gradient_checkpointing: true
+  model.use_fused_kernels: false
+  engine.strategy: fsdp2
+  engine.model_dtype: fp32
+  engine.dtype: bfloat16
+  engine.use_torch_compile: false
+  engine.reshard_after_forward: true
+  engine.param_offload: false
+  engine.optimizer_offload: false
+  engine.seed: 11
+  optim.lr: 2.0e-05
+  optim.lr_scheduler_type: cosine
+  optim.lr_warmup_steps_ratio: 0.03
+  optim.weight_decay: 0.01
+  optim.clip_grad: 1.0
+  data.custom_cls.path: pkg://gencat.verl_sft_dataset
+  data.custom_cls.name: GenCATVerlSFTDataset
+  data.max_length: 262144
+  data.truncation: error
+  data.pad_mode: no_padding
+  data.use_dynamic_bsz: false
+  data.apply_chat_template_kwargs:
+    enable_thinking: false
+    preserve_thinking: false
+  data.train_batch_size: 128
+  data.micro_batch_size_per_gpu: 1
+  data.max_token_len_per_gpu: 4096
+  data.num_workers: 2
+  trainer.total_epochs: 1
+  trainer.seed: 11
+  trainer.logger:
+  - console
+  - file
+  - tensorboard
+  trainer.project_name: gencat-rl
+  trainer.experiment_name: qwen9_fullparam_qwen27_aligned_v1
+  trainer.default_local_dir: outputs/m2/sft_qwen9_fullparam_qwen27_aligned_v1
+  trainer.save_freq: 50
+  trainer.max_ckpt_to_keep: 2
+  trainer.resume_mode: auto
+  trainer.n_gpus_per_node: 8
+  checkpoint.save_contents:
+  - model
+  - optimizer
+  - extra
+  model.tokenizer_path: outputs/m2/qwen9_aligned_tokenizer_v1
+  data.require_generation_prefix_alignment: true
+alignment_audit_manifest: outputs/m2/qwen9_aligned_tokenizer_v1/alignment_audit.json
